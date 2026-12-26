@@ -1,0 +1,123 @@
+{
+  "name": "My first automation",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        -80
+      ],
+      "id": "dc05d933-1306-4ec7-97d2-f7ef9214241c",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "85c0180b-e533-4dcd-9082-5812c67e6238",
+              "name": "task_name",
+              "value": "local n8n workflow",
+              "type": "string"
+            },
+            {
+              "id": "75dbe32c-3644-4350-94a0-c8af8d3cb7da",
+              "name": "due_date",
+              "value": "2026-12-20",
+              "type": "string"
+            },
+            {
+              "id": "1058657c-91c6-459a-883b-3b5cdfb279be",
+              "name": "status",
+              "value": "pending",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        208,
+        32
+      ],
+      "id": "3ea95731-6291-4a21-a1fa-d01238d9923c",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nreturn [\n  {\n    json: {\n      task_name: \"local n8n workflow\",\n      due_date: \"2026-12-20\",\n      status: \"pending\"\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        48
+      ],
+      "id": "3a9d8132-2f6d-4dcc-ae4e-c1ca61e845e8",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -224,
+        -176
+      ],
+      "id": "4d5c0a9e-ce1d-4bfb-9fbe-f029dc4cd63f",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "48c15bd4-d2ff-41f5-829b-8918267f264d",
+  "meta": {
+    "instanceId": "b19b16b2afa6aca4cf8806233ef2700892a4cc76d494f8d970d1bfd5668b812d"
+  },
+  "nodeGroups": [],
+  "id": "Yati14wztz4Xtx04",
+  "tags": []
+}
