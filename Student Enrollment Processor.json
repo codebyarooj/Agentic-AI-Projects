@@ -1,0 +1,157 @@
+{
+  "name": "Student Enrollment Processor",
+  "nodes": [
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "name"
+            },
+            {
+              "name": "registration_no"
+            },
+            {
+              "name": "email"
+            },
+            {
+              "name": "department"
+            },
+            {
+              "name": "semester"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "41f5d01b-dc3c-4bc8-ab3b-3069f87c3342",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1BiCwvd5KL2czrDK7NeZ9rIn8QmSp8l3Rbgjy6iqsrS8",
+          "mode": "list",
+          "cachedResultName": "student registration record",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BiCwvd5KL2czrDK7NeZ9rIn8QmSp8l3Rbgjy6iqsrS8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1BiCwvd5KL2czrDK7NeZ9rIn8QmSp8l3Rbgjy6iqsrS8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ $json.name }}",
+            "registration_no": "={{ $json.registration_no }}",
+            "email": "={{ $json.email }}",
+            "department": "={{ $json.department }}",
+            "semester": "={{ $json.semester }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "registration_no",
+              "displayName": "registration_no",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "department",
+              "displayName": "department",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "semester",
+              "displayName": "semester",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "8d845dd6-f40c-4284-b693-19bc50409eee",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5NN126Q8FMgTOGV0",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5c614f13-0a45-47a9-b63f-7f1084c585fd",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b19b16b2afa6aca4cf8806233ef2700892a4cc76d494f8d970d1bfd5668b812d"
+  },
+  "nodeGroups": [],
+  "id": "67V1C7BABJDGFffQ",
+  "tags": []
+}
