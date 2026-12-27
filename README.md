@@ -3,23 +3,37 @@
 
 Welcome to my Agentic AI learning journey!
 
-This repository contains my practical projects and experiments in AI automation and workflow development.
+This repository contains my practical projects and experiments in AI agents, workflow automation, and real-world development using n8n.
 
-## Project 1: My First Automation
+## Projects
 
-**Tool:** n8n
+### 1. My First Automation
+- **Tool:** n8n
+- **Description:** My first workflow automation project created using n8n.
+- **File:** My first automation.json
 
-**Description:** My first workflow automation project created using n8n.
+### 2. My First AI Chatbot
+- **Tool:** n8n, Google Gemini
+- **Description:** An AI chatbot workflow created using an AI Agent and Google Gemini.
+- **Features:**
+  - AI Agent
+  - Google Gemini Chat Model
+  - Simple Memory
+  - Calculator Tool
+- **File:** My first AI chatbot.json
 
-## Technologies
+## Technologies Used
 - n8n
-- Workflow Automation
+- Google Gemini
+- Docker
 - JSON
+- Workflow Automation
 
-## Learning Objectives
-- Understanding workflows
-- Learning automation
-- Exploring AI agents
-- Building real-world projects
+## Learning Goals
+- Understanding AI Agents
+- Prompt Engineering
+- Workflow Development
+- Intelligent Automation
+- Building Real-World AI Solutions
 
 **Created by:** Arooj Fatima
